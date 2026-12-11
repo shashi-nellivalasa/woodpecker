@@ -2,7 +2,7 @@
 
 Use this checklist to track progress across machines. Update checkboxes (`[ ]` → `[x]`) and commit after completing each phase or milestone.
 
-**Current Phase:** Phase 0 – Audit (Completed, awaiting approval for Phase 1)  
+**Current Phase:** Phase 2 – Public Website (Completed, pending `npm run build` verification; ready for Phase 3)  
 **Last Updated:** 2026-12-11
 
 ---
@@ -15,35 +15,37 @@ Use this checklist to track progress across machines. Update checkboxes (`[ ]` �
 - [x] Document phased migration plan in `MIGRATION_PLAN.md`
 - [x] Document target D1 database schema in `DATABASE_SCHEMA.md`
 - [x] Create `IMPLEMENTATION_STATUS.md` phase checklist
-- [ ] Owner approval to proceed to Phase 1
+- [x] Owner approval to proceed to Phase 1
 
 ---
 
 ## Phase 1 – Foundation
-- [ ] Verify compatible versions of SvelteKit, `@sveltejs/adapter-cloudflare`, Tailwind CSS, Drizzle ORM, Zod, `pdf-lib`, Vitest, Playwright
-- [ ] Initialize SvelteKit + TypeScript + Tailwind CSS + Lucide icons
-- [ ] Configure `wrangler.toml` (local dev, staging, production environments)
-- [ ] Configure Cloudflare D1 & R2 bindings + TypeScript `App.Platform` types
-- [ ] Configure Drizzle ORM + `migrations/` folder
-- [ ] Create initial D1 SQL migrations (additive, version-controlled)
-- [ ] Create local/test seed script
-- [ ] Set up Vitest and Playwright configs + `/api/health` endpoint
-- [ ] Verify `npm run build` and `npm test` pass
+- [x] Verify compatible versions of SvelteKit, `@sveltejs/adapter-cloudflare`, Tailwind CSS, Drizzle ORM, Zod, `pdf-lib`, Vitest, Playwright
+- [x] Initialize SvelteKit + TypeScript + Tailwind CSS + Lucide icons
+- [x] Configure `wrangler.toml` (local dev, staging, production environments)
+- [x] Configure Cloudflare D1 & R2 bindings + TypeScript `App.Platform` types
+- [x] Configure Drizzle ORM + `migrations/` folder
+- [x] Create initial D1 SQL migrations (additive, version-controlled)
+- [x] Create local/test seed script
+- [x] Set up Vitest and Playwright configs + `/api/health` endpoint
+- [x] Verify `npm run check` and `npm test` pass (`svelte-check`: 0 errors, `vitest`: 2/2 passed)
+- [ ] Verify `npm run build` (not run per user rule until prompted)
 
 ---
 
 ## Phase 2 – Public Website
-- [ ] Build public layout with responsive header, mobile drawer, and Woodpecker footer
-- [ ] Port `assets/logo.svg` and `#heroLogo` GSAP DrawSVG/peck animation (client-side only)
-- [ ] Rebuild Homepage (`/`) with all 10 required sections
-- [ ] Build Service pages (`/services`, `/services/cnc-carving`, `/services/jali-cutting`, `/services/door-carving`)
-- [ ] Build Materials page (`/materials`)
-- [ ] Build Portfolio pages (`/portfolio`, `/portfolio/[slug]`) connected to D1/R2
-- [ ] Build reusable quotation calculation engine (`src/lib/server/calculations/`)
-- [ ] Build `/get-quote` with server-side validation, customer association, and enquiry creation
-- [ ] Build `/contact`, `/privacy-policy`, `/terms`
-- [ ] Implement SEO (`sitemap.xml`, `robots.txt`, canonical URLs, Open Graph, structured data)
-- [ ] Verify responsive design and build
+- [x] Build public layout with responsive header, mobile drawer, and Woodpecker footer
+- [x] Port `assets/logo.svg` and `#heroLogo` GSAP DrawSVG/peck animation (client-side only)
+- [x] Rebuild Homepage (`/`) with all 10 required sections
+- [x] Build Service pages (`/services`, `/services/cnc-carving`, `/services/jali-cutting`, `/services/door-carving`)
+- [x] Build Materials page (`/materials`)
+- [x] Build Portfolio pages (`/portfolio`, `/portfolio/[slug]`) connected to D1/R2
+- [x] Build reusable quotation calculation engine (`src/lib/shared/calculations/quotation.ts`)
+- [x] Build `/get-quote` with server-side validation, customer association, and enquiry creation
+- [x] Build `/contact`, `/privacy-policy`, `/terms`
+- [x] Implement SEO (`sitemap.xml`, `robots.txt`, canonical URLs, Open Graph, structured data)
+- [x] Verify `npm run check` (`svelte-check`: 0 errors) and `npm test` (`vitest`: 10/10 passed)
+- [ ] Verify `npm run build` (not run per user rule until prompted)
 
 ---
 

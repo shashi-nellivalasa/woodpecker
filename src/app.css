@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-wood-primary: #2c1810;
+	--color-wood-accent: #d4a574;
+	--color-wood-bg: #f9f7f5;
+	--color-wood-ink: #1a1a1a;
+	--color-wood-muted: #666666;
+}
+
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--color-wood-ink);
+	background-color: var(--color-wood-bg);
+}

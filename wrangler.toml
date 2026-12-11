@@ -1,0 +1,56 @@
+name = "woodpecker-platform"
+main = ".svelte-kit/cloudflare/_worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+binding = "ASSETS"
+directory = ".svelte-kit/cloudflare"
+
+[vars]
+ENVIRONMENT = "local"
+PUBLIC_SITE_URL = "http://localhost:5173"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "woodpecker-local"
+database_id = "local-dev-db"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "woodpecker-local-assets"
+
+[env.staging]
+name = "woodpecker-platform-staging"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+PUBLIC_SITE_URL = "https://staging.woodpeckerhyd.in"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "woodpecker-staging"
+database_id = "REPLACE_WITH_STAGING_D1_ID"
+migrations_dir = "migrations"
+
+[[env.staging.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "woodpecker-staging-assets"
+
+[env.production]
+name = "woodpecker-platform"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+PUBLIC_SITE_URL = "https://woodpeckerhyd.in"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "woodpecker-production"
+database_id = "REPLACE_WITH_PRODUCTION_D1_ID"
+migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "woodpecker-production-assets"
