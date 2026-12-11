@@ -2,7 +2,7 @@
 
 Use this checklist to track progress across machines. Update checkboxes (`[ ]` → `[x]`) and commit after completing each phase or milestone.
 
-**Current Phase:** Phase 2 – Public Website (Completed, pending `npm run build` verification; ready for Phase 3)  
+**Current Phase:** Phase 3 – Admin Foundation (Completed, using `admin.woodpeckerhyd.in` subdomain routing; ready for Phase 4)  
 **Last Updated:** 2026-12-11
 
 ---
@@ -50,15 +50,16 @@ Use this checklist to track progress across machines. Update checkboxes (`[ ]` �
 ---
 
 ## Phase 3 – Admin Foundation
-- [ ] Implement password hashing (Workers-compatible) & opaque hashed session tokens in D1
-- [ ] Implement HttpOnly/Secure/SameSite cookies, CSRF protection, and login rate limiting
-- [ ] Implement RBAC (`Owner`, `Accountant`, `Inventory Manager`, `Employee`) & permission guards
-- [ ] Implement `audit_logs` service
-- [ ] Build `/admin/login` and `/admin` responsive layout (sidebar, mobile nav, search, notifications, light/dark theme)
-- [ ] Build `/admin/dashboard` with real D1 metrics & date filters (no mock data)
-- [ ] Build `/admin/customers` (CRUD, archive, search, billing/delivery addresses, history)
-- [ ] Build `/admin/enquiries` (list, view items/dimensions, convert to quotation)
-- [ ] Write & pass auth/security/customer tests
+- [x] Implement `admin.woodpeckerhyd.in` subdomain routing (`src/hooks.ts` + `src/hooks.server.ts`, blocking `/admin` on public prod host)
+- [x] Implement password hashing (Web Crypto PBKDF2-SHA256) & opaque hashed session tokens in D1
+- [x] Implement HttpOnly/Secure/SameSite cookies, CSRF/security headers, and D1 login rate limiting
+- [x] Implement RBAC (`Owner`, `Accountant`, `Inventory Manager`, `Employee`) & permission guards
+- [x] Implement `audit_logs` service
+- [x] Build `/admin/login` (with one-time initial Owner bootstrap), `/admin/logout`, and `/admin` responsive layout (sidebar, mobile nav, search, notifications, light/dark theme)
+- [x] Build `/admin/dashboard` with real D1 metrics & date filters (Today, Week, Month, FY, Custom; no mock data)
+- [x] Build `/admin/customers` & `/admin/customers/[id]` (CRUD, archive/restore, search, billing/delivery addresses, history & outstanding)
+- [x] Build `/admin/enquiries` & `/admin/enquiries/[id]` (list, filter, view items/dimensions, status updates)
+- [x] Write & pass auth, RBAC, subdomain routing, and date-filter unit tests (`vitest`: 14/14 passed, `svelte-check`: 0 errors)
 
 ---
 

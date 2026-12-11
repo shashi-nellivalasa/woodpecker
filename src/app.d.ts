@@ -10,6 +10,7 @@ declare global {
 				roles: string[];
 			} | null;
 			sessionId: string | null;
+			isAdminSubdomain: boolean;
 		}
 
 		interface Platform {
