@@ -71,12 +71,12 @@
 	{@render children()}
 {:else}
 	<div class:dark={darkMode} class="min-h-screen">
-		<div class="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+		<div class="flex min-h-screen bg-[#fafafa] text-[#171717] dark:bg-[#141415] dark:text-[#ededed]">
 			<!-- Desktop Sidebar -->
-			<aside class="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:flex">
-				<div class="flex h-14 items-center gap-2 border-b border-slate-200 px-4 dark:border-slate-800">
-					<img src="/assets/logo.svg" alt="Woodpecker" class="h-7 w-auto" />
-					<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Admin</span>
+			<aside class="hidden w-60 shrink-0 flex-col border-r border-[#171717]/8 bg-white dark:border-white/8 dark:bg-[#0f0f10] lg:flex">
+				<div class="flex h-14 items-center justify-between border-b border-[#171717]/8 px-4 dark:border-white/8">
+					<img src="/assets/logo.svg" alt="Woodpecker" class="h-7 w-auto dark:invert" />
+					<span class="font-mono text-[11px] text-[#737373] dark:text-[#85858b]">Admin</span>
 				</div>
 
 				<nav class="flex-1 space-y-1 p-3" aria-label="Admin navigation">
@@ -85,16 +85,18 @@
 						{@const Icon = item.icon}
 						<a
 							href={item.href}
-							class="flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition {active
-								? 'bg-wood-primary text-white'
-								: 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}"
+							class="flex h-9 items-center justify-between rounded-lg px-3 text-sm font-medium {active
+								? 'bg-[#f4f4f5] text-[#171717] dark:bg-[#232325] dark:text-[#ededed]'
+								: 'text-[#525252] hover:bg-[#f4f4f5]/60 hover:text-[#171717] dark:text-[#a1a1a6] dark:hover:bg-[#19191b] dark:hover:text-[#ededed]'}"
 						>
 							<span class="flex items-center gap-2.5">
-								<Icon class="h-4 w-4" />
+								<span class="flex w-4 items-center justify-center">
+									<Icon class="h-4 w-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+								</span>
 								{item.label}
 							</span>
 							{#if item.badge && item.badge > 0}
-								<span class="rounded-full bg-wood-accent px-2 py-0.5 text-[11px] font-bold text-wood-primary">
+								<span class="font-mono text-xs text-wood-accent-ink tabular-nums dark:text-wood-accent">
 									{item.badge}
 								</span>
 							{/if}
@@ -102,14 +104,16 @@
 					{/each}
 				</nav>
 
-				<div class="border-t border-slate-200 p-3 dark:border-slate-800">
+				<div class="border-t border-[#171717]/8 p-3 dark:border-white/8">
 					<form method="POST" action={adminHref('/logout', data.isAdminSubdomain)}>
 						<button
 							type="submit"
-							class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+							class="flex h-9 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-[#525252] hover:bg-[#f4f4f5] hover:text-[#171717] dark:text-[#a1a1a6] dark:hover:bg-[#19191b] dark:hover:text-[#ededed]"
 						>
-							<LogOut class="h-4 w-4" />
-							Sign Out
+							<span class="flex w-4 items-center justify-center">
+								<LogOut class="h-4 w-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+							</span>
+							Sign out
 						</button>
 					</form>
 				</div>
@@ -124,11 +128,16 @@
 						onclick={() => (mobileMenuOpen = false)}
 						aria-label="Close navigation"
 					></button>
-					<aside class="relative z-10 flex w-64 flex-col bg-white p-4 dark:bg-slate-900">
+					<aside class="relative z-10 flex w-64 flex-col border-r border-[#171717]/8 bg-white p-4 dark:border-white/8 dark:bg-[#0f0f10]">
 						<div class="mb-4 flex items-center justify-between">
-							<img src="/assets/logo.svg" alt="Woodpecker" class="h-7 w-auto" />
-							<button type="button" onclick={() => (mobileMenuOpen = false)} aria-label="Close menu">
-								<X class="h-5 w-5" />
+							<img src="/assets/logo.svg" alt="Woodpecker" class="h-7 w-auto dark:invert" />
+							<button
+								type="button"
+								class="rounded-lg p-1.5 hover:bg-[#f4f4f5] dark:hover:bg-[#232325]"
+								onclick={() => (mobileMenuOpen = false)}
+								aria-label="Close menu"
+							>
+								<X class="h-4 w-4" strokeWidth={1.5} />
 							</button>
 						</div>
 						<nav class="space-y-1">
@@ -137,14 +146,14 @@
 								<a
 									href={item.href}
 									onclick={() => (mobileMenuOpen = false)}
-									class="flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+									class="flex h-9 items-center justify-between rounded-lg px-3 text-sm font-medium text-[#525252] hover:bg-[#f4f4f5] dark:text-[#a1a1a6] dark:hover:bg-[#19191b]"
 								>
 									<span class="flex items-center gap-2.5">
-										<Icon class="h-4 w-4" />
+										<Icon class="h-4 w-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
 										{item.label}
 									</span>
 									{#if item.badge && item.badge > 0}
-										<span class="rounded-full bg-wood-accent px-2 py-0.5 text-[11px] font-bold text-wood-primary">
+										<span class="font-mono text-xs text-wood-accent-ink tabular-nums dark:text-wood-accent">
 											{item.badge}
 										</span>
 									{/if}
@@ -157,63 +166,65 @@
 
 			<!-- Main Column -->
 			<div class="flex min-w-0 flex-1 flex-col">
-				<header class="flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900 sm:px-6">
+				<header class="flex h-14 items-center justify-between gap-4 border-b border-[#171717]/8 bg-white px-4 dark:border-white/8 dark:bg-[#141415] sm:px-6">
 					<div class="flex items-center gap-3">
 						<button
 							type="button"
-							class="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300"
+							class="rounded-lg p-1.5 text-[#525252] hover:bg-[#f4f4f5] lg:hidden dark:text-[#a1a1a6] dark:hover:bg-[#232325]"
 							onclick={() => (mobileMenuOpen = true)}
 							aria-label="Open menu"
 						>
-							<Menu class="h-5 w-5" />
+							<Menu class="h-[18px] w-[18px]" strokeWidth={1.5} />
 						</button>
 
 						<form onsubmit={handleQuickSearch} class="hidden sm:block">
 							<div class="relative">
-								<Search class="pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 text-slate-400" />
+								<Search class="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
 								<input
 									type="search"
 									bind:value={searchQuery}
-									placeholder="Search customers..."
-									class="w-60 rounded-md border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs focus:border-wood-primary focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+									placeholder="Search"
+									class="h-8 w-56 rounded-lg border border-[#171717]/10 bg-[#f4f4f5] pr-3 pl-8 text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#171717]/30 focus:outline-none dark:border-white/10 dark:bg-[#19191b] dark:text-[#ededed] dark:placeholder:text-[#85858b]"
 								/>
 							</div>
 						</form>
 					</div>
 
-					<div class="flex items-center gap-3">
+					<div class="flex items-center gap-2">
 						<a
 							href={adminHref('/enquiries', data.isAdminSubdomain)}
-							class="relative rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+							class="relative flex h-8 w-8 items-center justify-center rounded-lg text-[#525252] hover:bg-[#f4f4f5] dark:text-[#a1a1a6] dark:hover:bg-[#232325]"
 							aria-label="Notifications"
 						>
-							<Bell class="h-4 w-4" />
+							<Bell class="h-4 w-4" strokeWidth={1.5} />
 							{#if totalAlerts > 0}
-								<span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+								<span class="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-wood-accent"></span>
 							{/if}
 						</a>
 
 						<button
 							type="button"
 							onclick={toggleTheme}
-							class="rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+							class="flex h-8 w-8 items-center justify-center rounded-lg text-[#525252] hover:bg-[#f4f4f5] dark:text-[#a1a1a6] dark:hover:bg-[#232325]"
 							aria-label="Toggle theme"
 						>
 							{#if darkMode}
-								<Sun class="h-4 w-4" />
+								<Sun class="h-4 w-4" strokeWidth={1.5} />
 							{:else}
-								<Moon class="h-4 w-4" />
+								<Moon class="h-4 w-4" strokeWidth={1.5} />
 							{/if}
 						</button>
 
-						<div class="hidden text-right sm:block">
-							<p class="text-xs font-semibold">{data.user.name}</p>
-							<p class="text-[11px] text-slate-500">{data.user.roles.join(', ') || 'Staff'}</p>
+						<div class="hidden border-l border-[#171717]/8 pl-3 text-right sm:block dark:border-white/8">
+							<p class="text-xs font-medium">{data.user.name}</p>
+							<p class="text-[11px] text-[#737373] dark:text-[#85858b]">
+								{data.user.roles.join(', ') || 'Staff'}
+							</p>
 						</div>
 					</div>
 				</header>
 
-				<main class="flex-1 p-4 sm:p-6">
+				<main class="mx-auto w-full max-w-[1440px] flex-1 p-6">
 					{@render children()}
 				</main>
 			</div>

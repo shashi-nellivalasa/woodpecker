@@ -16,14 +16,16 @@
 		<div>
 			<a
 				href={adminHref('/customers', data.isAdminSubdomain)}
-				class="text-xs text-slate-500 hover:underline"
+				class="text-xs text-[#737373] hover:text-[#171717] dark:text-[#85858b] dark:hover:text-[#ededed]"
 			>
-				&larr; Back to Customers
+				&larr; Customers
 			</a>
-			<h1 class="mt-1 text-2xl font-bold">{data.customer.name}</h1>
-			<p class="text-xs text-slate-500">
-				Outstanding Balance:
-				<strong class="text-amber-600">{formatPaise(data.outstandingPaise)}</strong>
+			<h1 class="mt-1 text-2xl font-medium">{data.customer.name}</h1>
+			<p class="mt-0.5 text-xs text-[#737373] dark:text-[#85858b]">
+				Outstanding balance:
+				<span class="font-mono font-medium text-wood-accent-ink tabular-nums dark:text-wood-accent">
+					{formatPaise(data.outstandingPaise)}
+				</span>
 			</p>
 		</div>
 
@@ -31,99 +33,154 @@
 			<input type="hidden" name="archive" value={data.customer.archivedAt ? '0' : '1'} />
 			<button
 				type="submit"
-				class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700"
+				class="h-8 rounded-lg border border-[#171717]/10 bg-white px-3 text-xs font-medium hover:bg-[#f4f4f5] dark:border-white/10 dark:bg-[#19191b] dark:hover:bg-[#232325]"
 			>
-				{data.customer.archivedAt ? 'Restore Customer' : 'Archive Customer'}
+				{data.customer.archivedAt ? 'Restore customer' : 'Archive customer'}
 			</button>
 		</form>
 	</div>
 
 	{#if form?.error}
-		<div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800">
+		<div class="rounded-lg border border-red-600/20 bg-red-50 px-4 py-3 text-xs text-red-700">
 			{form.error}
 		</div>
 	{/if}
 
 	<div class="grid gap-6 lg:grid-cols-2">
-		<!-- Edit Details -->
 		<form
 			method="POST"
 			action="?/update"
 			use:enhance
-			class="space-y-3 rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+			class="space-y-3 rounded-xl border border-[#171717]/8 bg-white p-5 dark:border-white/8 dark:bg-[#19191b]"
 		>
-			<h2 class="text-sm font-semibold">Contact Details</h2>
-			<label class="block text-xs">
+			<h2 class="text-sm font-medium">Contact details</h2>
+			<label class="block text-xs text-[#525252] dark:text-[#a1a1a6]">
 				Name
-				<input name="name" value={data.customer.name} required class="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800" />
+				<input
+					name="name"
+					value={data.customer.name}
+					required
+					class="mt-1 h-9 w-full rounded-lg border border-[#171717]/10 bg-[#fafafa] px-3 text-sm text-[#171717] dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed]"
+				/>
 			</label>
-			<label class="block text-xs">
+			<label class="block text-xs text-[#525252] dark:text-[#a1a1a6]">
 				Phone
-				<input name="phone" value={data.customer.phone ?? ''} class="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800" />
+				<input
+					name="phone"
+					value={data.customer.phone ?? ''}
+					class="mt-1 h-9 w-full rounded-lg border border-[#171717]/10 bg-[#fafafa] px-3 text-sm text-[#171717] tabular-nums dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed]"
+				/>
 			</label>
-			<label class="block text-xs">
+			<label class="block text-xs text-[#525252] dark:text-[#a1a1a6]">
 				Email
-				<input name="email" type="email" value={data.customer.email ?? ''} class="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800" />
+				<input
+					name="email"
+					type="email"
+					value={data.customer.email ?? ''}
+					class="mt-1 h-9 w-full rounded-lg border border-[#171717]/10 bg-[#fafafa] px-3 text-sm text-[#171717] dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed]"
+				/>
 			</label>
-			<label class="block text-xs">
+			<label class="block text-xs text-[#525252] dark:text-[#a1a1a6]">
 				Notes
-				<textarea name="notes" rows="2" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800">{data.customer.notes ?? ''}</textarea>
+				<textarea
+					name="notes"
+					rows="2"
+					class="mt-1 w-full rounded-lg border border-[#171717]/10 bg-[#fafafa] p-2.5 text-sm text-[#171717] dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed]"
+				>{data.customer.notes ?? ''}</textarea>
 			</label>
-			<button type="submit" class="rounded-md bg-wood-primary px-4 py-2 text-xs font-semibold text-white">
-				Update Customer
+			<button
+				type="submit"
+				class="h-9 rounded-lg bg-[#171717] px-4 text-xs font-medium text-white dark:bg-[#ededed] dark:text-[#141415]"
+			>
+				Update customer
 			</button>
 		</form>
 
-		<!-- Addresses -->
-		<div class="space-y-4 rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-			<h2 class="text-sm font-semibold">Addresses</h2>
+		<div class="space-y-4 rounded-xl border border-[#171717]/8 bg-white p-5 dark:border-white/8 dark:bg-[#19191b]">
+			<h2 class="text-sm font-medium">Addresses</h2>
 			{#if data.addresses.length === 0}
-				<p class="text-xs text-slate-500">No addresses saved.</p>
+				<p class="text-xs text-[#737373] dark:text-[#85858b]">No addresses saved.</p>
 			{:else}
 				<div class="space-y-2">
 					{#each data.addresses as addr}
-						<div class="rounded border border-slate-100 p-3 text-xs dark:border-slate-800">
-							<span class="font-semibold uppercase">{addr.type}</span>
-							<p>{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}</p>
-							<p>{addr.city}, {addr.state} — {addr.postalCode}</p>
+						<div class="rounded-lg border border-[#171717]/8 p-3 text-xs dark:border-white/8">
+							<span class="font-medium capitalize">{addr.type}</span>
+							<p class="mt-0.5 text-[#525252] dark:text-[#a1a1a6]">
+								{addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}
+							</p>
+							<p class="text-[#737373] dark:text-[#85858b]">
+								{addr.city}, {addr.state} — {addr.postalCode}
+							</p>
 						</div>
 					{/each}
 				</div>
 			{/if}
 
-			<form method="POST" action="?/addAddress" use:enhance class="grid gap-2 border-t border-slate-100 pt-3 text-xs dark:border-slate-800 sm:grid-cols-2">
-				<select name="type" class="rounded border border-slate-300 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800">
-					<option value="billing">Billing Address</option>
-					<option value="delivery">Delivery Address</option>
+			<form
+				method="POST"
+				action="?/addAddress"
+				use:enhance
+				class="grid gap-2 border-t border-[#171717]/8 pt-3 text-xs dark:border-white/8 sm:grid-cols-2"
+			>
+				<select
+					name="type"
+					class="h-9 rounded-lg border border-[#171717]/10 bg-[#fafafa] px-2.5 dark:border-white/10 dark:bg-[#232325]"
+				>
+					<option value="billing">Billing address</option>
+					<option value="delivery">Delivery address</option>
 				</select>
-				<input name="line1" placeholder="Address line 1 *" required class="rounded border border-slate-300 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" />
-				<input name="city" placeholder="City *" required class="rounded border border-slate-300 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" />
-				<input name="state" placeholder="State *" required class="rounded border border-slate-300 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" />
-				<input name="postalCode" placeholder="Postal code *" required class="rounded border border-slate-300 px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" />
-				<button type="submit" class="rounded bg-wood-primary px-3 py-1.5 font-semibold text-white">
-					Add Address
+				<input
+					name="line1"
+					placeholder="Address line 1"
+					required
+					class="h-9 rounded-lg border border-[#171717]/10 bg-[#fafafa] px-2.5 dark:border-white/10 dark:bg-[#232325]"
+				/>
+				<input
+					name="city"
+					placeholder="City"
+					required
+					class="h-9 rounded-lg border border-[#171717]/10 bg-[#fafafa] px-2.5 dark:border-white/10 dark:bg-[#232325]"
+				/>
+				<input
+					name="state"
+					placeholder="State"
+					required
+					class="h-9 rounded-lg border border-[#171717]/10 bg-[#fafafa] px-2.5 dark:border-white/10 dark:bg-[#232325]"
+				/>
+				<input
+					name="postalCode"
+					placeholder="Postal code"
+					required
+					class="h-9 rounded-lg border border-[#171717]/10 bg-[#fafafa] px-2.5 tabular-nums dark:border-white/10 dark:bg-[#232325]"
+				/>
+				<button
+					type="submit"
+					class="h-9 rounded-lg bg-[#171717] px-3 font-medium text-white dark:bg-[#ededed] dark:text-[#141415]"
+				>
+					Add address
 				</button>
 			</form>
 		</div>
 	</div>
 
-	<!-- History Tabs Summary -->
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-		<div class="rounded-lg border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-			<p class="text-slate-500">Enquiries</p>
-			<p class="mt-1 text-xl font-bold">{data.enquiries.length}</p>
+		<div class="rounded-xl border border-[#171717]/8 bg-white p-4 text-xs dark:border-white/8 dark:bg-[#19191b]">
+			<p class="text-[#737373] dark:text-[#85858b]">Enquiries</p>
+			<p class="mt-1 text-xl font-medium tabular-nums">{data.enquiries.length}</p>
 		</div>
-		<div class="rounded-lg border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-			<p class="text-slate-500">Quotations</p>
-			<p class="mt-1 text-xl font-bold">{data.quotations.length}</p>
+		<div class="rounded-xl border border-[#171717]/8 bg-white p-4 text-xs dark:border-white/8 dark:bg-[#19191b]">
+			<p class="text-[#737373] dark:text-[#85858b]">Quotations</p>
+			<p class="mt-1 text-xl font-medium tabular-nums">{data.quotations.length}</p>
 		</div>
-		<div class="rounded-lg border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-			<p class="text-slate-500">Projects</p>
-			<p class="mt-1 text-xl font-bold">{data.projects.length}</p>
+		<div class="rounded-xl border border-[#171717]/8 bg-white p-4 text-xs dark:border-white/8 dark:bg-[#19191b]">
+			<p class="text-[#737373] dark:text-[#85858b]">Projects</p>
+			<p class="mt-1 text-xl font-medium tabular-nums">{data.projects.length}</p>
 		</div>
-		<div class="rounded-lg border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-			<p class="text-slate-500">Invoices / Payments</p>
-			<p class="mt-1 text-xl font-bold">{data.invoices.length} / {data.payments.length}</p>
+		<div class="rounded-xl border border-[#171717]/8 bg-white p-4 text-xs dark:border-white/8 dark:bg-[#19191b]">
+			<p class="text-[#737373] dark:text-[#85858b]">Invoices / Payments</p>
+			<p class="mt-1 text-xl font-medium tabular-nums">
+				{data.invoices.length} / {data.payments.length}
+			</p>
 		</div>
 	</div>
 </div>

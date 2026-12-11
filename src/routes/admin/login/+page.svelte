@@ -7,25 +7,25 @@
 </script>
 
 <svelte:head>
-	<title>{data.needsBootstrap ? 'Initial Owner Setup' : 'Admin Login'} | Woodpecker</title>
+	<title>{data.needsBootstrap ? 'Initial owner setup' : 'Admin sign in'} | Woodpecker</title>
 </svelte:head>
 
-<div class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-	<div class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-		<div class="mb-6 text-center">
-			<img src="/assets/logo.svg" alt="Woodpecker" class="mx-auto h-9 w-auto" />
-			<h1 class="mt-4 text-xl font-bold text-slate-900">
-				{data.needsBootstrap ? 'Create Owner Account' : 'Woodpecker Admin'}
+<div class="flex min-h-screen items-center justify-center bg-[#fafafa] px-4 py-12 text-[#171717]">
+	<div class="w-full max-w-sm rounded-2xl border border-[#171717]/8 bg-white p-8 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+		<div class="mb-6">
+			<img src="/assets/logo.svg" alt="Woodpecker" class="h-8 w-auto" />
+			<h1 class="mt-5 text-xl font-medium text-[#171717]">
+				{data.needsBootstrap ? 'Create owner account' : 'Woodpecker Admin'}
 			</h1>
-			<p class="mt-1 text-xs text-slate-500">
+			<p class="mt-1 text-xs text-[#737373]">
 				{data.needsBootstrap
 					? 'One-time setup for the primary business owner.'
-					: 'Sign in to manage enquiries, customers, invoices, and inventory.'}
+					: 'Sign in to manage enquiries, customers, invoices, and stock.'}
 			</p>
 		</div>
 
 		{#if form?.error}
-			<div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800">
+			<div class="mb-4 rounded-lg border border-red-600/20 bg-red-50 px-3 py-2.5 text-xs text-red-700">
 				{form.error}
 			</div>
 		{/if}
@@ -43,29 +43,29 @@
 			class="space-y-4"
 		>
 			{#if data.needsBootstrap}
-				<label class="block text-xs font-medium text-slate-700">
-					Full Name
+				<label class="block text-xs font-medium text-[#525252]">
+					Full name
 					<input
 						name="name"
 						type="text"
 						required
-						class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-wood-primary focus:outline-none"
+						class="mt-1 h-9 w-full rounded-lg border border-[#171717]/12 bg-[#fafafa] px-3 text-sm text-[#171717] focus:border-[#171717]/40 focus:outline-none"
 					/>
 				</label>
 			{/if}
 
-			<label class="block text-xs font-medium text-slate-700">
-				Email Address
+			<label class="block text-xs font-medium text-[#525252]">
+				Email address
 				<input
 					name="email"
 					type="email"
 					required
 					autocomplete="email"
-					class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-wood-primary focus:outline-none"
+					class="mt-1 h-9 w-full rounded-lg border border-[#171717]/12 bg-[#fafafa] px-3 text-sm text-[#171717] focus:border-[#171717]/40 focus:outline-none"
 				/>
 			</label>
 
-			<label class="block text-xs font-medium text-slate-700">
+			<label class="block text-xs font-medium text-[#525252]">
 				Password
 				<input
 					name="password"
@@ -73,20 +73,20 @@
 					required
 					minlength={data.needsBootstrap ? 8 : 1}
 					autocomplete={data.needsBootstrap ? 'new-password' : 'current-password'}
-					class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-wood-primary focus:outline-none"
+					class="mt-1 h-9 w-full rounded-lg border border-[#171717]/12 bg-[#fafafa] px-3 text-sm text-[#171717] focus:border-[#171717]/40 focus:outline-none"
 				/>
 			</label>
 
 			<button
 				type="submit"
 				disabled={submitting}
-				class="w-full rounded-md bg-wood-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+				class="h-10 w-full rounded-lg bg-[#171717] px-4 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
 			>
 				{submitting
-					? 'Please wait...'
+					? 'Please wait'
 					: data.needsBootstrap
-						? 'Create Owner Account'
-						: 'Sign In'}
+						? 'Create owner account'
+						: 'Sign in'}
 			</button>
 		</form>
 	</div>

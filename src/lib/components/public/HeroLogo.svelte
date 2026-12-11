@@ -43,7 +43,7 @@
 					const svgNS = 'http://www.w3.org/2000/svg';
 					const poly = document.createElementNS(svgNS, 'polygon');
 					const sides = Math.random() < 0.5 ? 3 : 4;
-					const size = gsap.utils.random(28, 60);
+					const size = gsap.utils.random(28, 56);
 					const jitter = gsap.utils.random(0, Math.PI * 2);
 					const points: string[] = [];
 					for (let i = 0; i < sides; i++) {
@@ -57,14 +57,17 @@
 					poly.style.transformOrigin = '50% 50%';
 					svgEl.appendChild(poly);
 
-					gsap.set(poly, { x: 0, y: 0 });
+					// Spawn right at the beak/W impact point (red box area)
+					const startX = 830;
+					const startY = 180;
+					gsap.set(poly, { x: startX, y: startY });
 					gsap.to(poly, {
-						x: gsap.utils.random(20, 160),
-						y: gsap.utils.random(-40, -180),
+						x: startX + gsap.utils.random(-60, 140),
+						y: startY + gsap.utils.random(-140, -340),
 						rotation: gsap.utils.random(-180, 180),
 						opacity: 0,
 						scale: gsap.utils.random(0.6, 1),
-						duration: gsap.utils.random(0.8, 1.6),
+						duration: gsap.utils.random(0.8, 1.5),
 						ease: 'power2.out',
 						onComplete: () => poly.remove()
 					});
@@ -154,7 +157,7 @@
 	style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"
 >
 	<g id="subText" fill="#2c1810">
-		<text x="4850" y="2250" font-size="190" font-family="Georgia, serif" letter-spacing="18">
+		<text x="4850" y="2240" font-size="220" font-family="Georgia, serif" letter-spacing="22">
 			CNC &amp; INTERIOR WORKS
 		</text>
 	</g>
